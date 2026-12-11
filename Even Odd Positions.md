@@ -36,9 +36,32 @@ date = 8, car[] = [2222, 2223, 2224], fine[] = [200, 300, 400]
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (C++)
+
+- **Submitted:** 2026-12-11 23:34:46
+- **Status:** Correct
+- **Marks:** 0
+
+```cpp
+class Solution {
+  public:
+    long long int totalFine(int date, vector<int> &car, vector<int> &fine) {
+        // code here
+        int n=car.size();
+        int sum=0;
+        for(int i=0;i<n;i++){
+            if((date%2==0&&car[i]%2==1)||date%2==1&&car[i]%2==0){
+                sum+=fine[i];
+            } 
+        }
+        return sum;
+    }
+};
+```
+
+#### Solution 2 (C++)
 
 - **Submitted:** 2026-12-11 23:27:39
 - **Status:** Correct
@@ -63,4 +86,4 @@ class Solution {
 };
 ```
 
-*Generated on: 12/11/2026, 11:28:28 PM*
+*Generated on: 12/11/2026, 11:35:39 PM*

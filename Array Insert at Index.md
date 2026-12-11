@@ -25,6 +25,27 @@ The problem can be found at the following link: [Question Link](https://www.geek
 
 #### Solution 1 (C++)
 
+- **Submitted:** 2026-12-11 14:55:32
+- **Status:** Correct
+- **Marks:** 0
+
+```cpp
+class Solution {
+  public:
+    void insertAtIndex(vector<int> &arr, int index, int val) {
+        // code here
+        int n=arr.size();
+       arr.push_back(0);
+       for(int i=n;i>index;i--){
+           arr[i]=arr[i-1];
+       }
+       arr[index]=val;
+    }
+};
+```
+
+#### Solution 2 (C++)
+
 - **Submitted:** 2026-12-11 14:46:24
 - **Status:** Correct
 - **Marks:** 0
@@ -39,7 +60,7 @@ class Solution {
 };
 ```
 
-#### Solution 2 (C++)
+#### Solution 3 (C++)
 
 - **Submitted:** 2024-02-26 19:19:19
 - **Status:** Correct
@@ -63,7 +84,7 @@ class Solution {
     }
 ```
 
-#### Solution 3 (C++)
+#### Solution 4 (C++)
 
 - **Submitted:** 2021-07-09 10:27:03
 - **Status:** Correct
@@ -148,7 +169,7 @@ class Solution
 }
 ```
 
-#### Solution 4 (C++)
+#### Solution 5 (C++)
 
 - **Submitted:** 2020-03-01 21:52:00
 - **Status:** Correct
@@ -215,73 +236,4 @@ int main() {
 }  // } Driver Code Ends
 ```
 
-#### Solution 5 (C++)
-
-- **Submitted:** 2020-03-01 21:49:42
-- **Status:** Correct
-- **Marks:** -
-
-```cpp
-// { Driver Code Starts
-//Initial Template for C++
-
-
-#include <bits/stdc++.h>
-using namespace std;
-
-void insertAtIndex(int arr[],int sizeOfArray,int index,int element);
-
- // } Driver Code Ends
-//User function Template for C++
-
-// You need to insert the given element at the given index. 
-// After inserting the elements at index, elements
-// from index onward should be shifted one position ahead
-// You may assume that the array already has sizeOfArray - 1
-// elements.
-void insertAtIndex(int arr[], int sizeOfArray, int index, int element)
-{
-    swap(arr[index],arr[sizeOfArray-1]);
-    arr[index]=element;
-    for(int i=index+1;i<sizeOfArray;i++)
-    {
-        swap(arr[i],arr[sizeOfArray-1]);
-    }//Your code here
-    
-    
-}
-
-
-// { Driver Code Starts.
-
-int main() {
-    int t;
-    cin>>t;//Input testcases
-    while(t--)
-    {
-        int sizeOfArray; 
-        cin>>sizeOfArray;
-        
-        int arr[sizeOfArray];
-        for(int i=0;i<sizeOfArray-1;i++)
-        cin>>arr[i];
-        
-        int index;
-        cin>>index;
-        int element;
-        cin>>element;
-        
-        insertAtIndex(arr,sizeOfArray,index,element); //Complete this function
-        
-        for(int i=0;i<sizeOfArray;i++)//Printing the array for verification
-        cout<<arr[i]<<" ";
-        
-        cout<<endl;
-        
-    }
-    
-	return 0;
-}  // } Driver Code Ends
-```
-
-*Generated on: 12/11/2026, 2:47:26 PM*
+*Generated on: 12/11/2026, 2:56:43 PM*
